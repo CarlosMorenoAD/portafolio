@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carlos Moreno · Portafolio</title>
+<meta name="claude:search" content="Portafolio profesional de una sola página con casos de proyectos de software y automatización hechos con IA. Muestra un video del cotizador, una demo de catálogo, piezas de contenido con IA, el método de trabajo, herramientas y contacto. Similar a un sitio personal o CV en línea.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Construyo herramientas de software con IA en días, no en meses. Automatización, desarrollo con IA y operaciones digitales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7fb; --surface:#ffffff; --ink:#0f1b33; --muted:#5a6680; --line:#e2e7f0;
+  --brand:#0b47b8; --brand-ink:#ffffff; --accent:#e8f0ff; --ok:#14935a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1220; --surface:#131c2e; --ink:#e8edf7; --muted:#9aa6bd; --line:#24304a;
+    --brand:#4d8bff; --brand-ink:#0b1220; --accent:#17233b; --ok:#3ccf8e;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1220; --surface:#131c2e; --ink:#e8edf7; --muted:#9aa6bd; --line:#24304a;
+  --brand:#4d8bff; --brand-ink:#0b1220; --accent:#17233b; --ok:#3ccf8e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+nav a{color:var(--muted);font-weight:500;margin-left:18px;font-size:.95rem}
+nav a:hover{color:var(--ink);text-decoration:none}
+@media (max-width:640px){nav a:not(.cta-link){display:none}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:600;font-size:.98rem;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:hover{text-decoration:none;border-color:var(--brand)}
+.btn.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.hero{padding:72px 0 48px}
+.eyebrow{color:var(--brand);font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;letter-spacing:-.03em;margin:12px 0 18px;font-weight:800}
+.lead{font-size:1.15rem;color:var(--muted);max-width:720px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{background:var(--accent);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:500}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 32px;max-width:680px}
+.case{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;margin-bottom:24px;display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
+@media (max-width:860px){.case{grid-template-columns:1fr;padding:20px}}
+.case h3{font-size:1.35rem;margin:6px 0 12px;letter-spacing:-.01em}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.06em}
+dl{margin:0;display:grid;gap:12px}
+dt{font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+dd{margin:2px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tools span{font-size:.8rem;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--muted)}
+.media video,.media img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:#000}
+.media .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grid4 img{aspect-ratio:3/4;object-fit:cover;background:var(--accent)}
+.result{background:var(--accent);border-radius:10px;padding:12px 14px;font-weight:500}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h4{margin:0 0 6px;font-size:1.05rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.steps .card{position:relative;padding-top:52px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:16px;left:20px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.stack .card p{color:var(--ink)}
+.contact{display:flex;flex-wrap:wrap;gap:10px}
+footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">Carlos Moreno</a>
+    <nav>
+      <a href="#casos">Casos</a>
+      <a href="#metodo">Cómo trabajo</a>
+      <a href="#stack">Herramientas</a>
+      <a class="cta-link" href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div class="eyebrow">Automatización · Desarrollo con IA · Operaciones digitales</div>
+    <h1>Construyo herramientas de software con IA en días, no en meses.</h1>
+    <p class="lead">Diseño la solución, la desarrollo con IA (Claude Code, Gemini, Google AI Studio) y automatización low-code (Make, n8n), y la dejo funcionando para clientes reales. Detrás hay más de 10 años en producción gráfica e industrial para el sector minero de Antofagasta, Chile.</p>
+    <div class="cta">
+      <a class="btn primary" href="#casos">Ver casos</a>
+      <a class="btn" href="mailto:cjmoreno80@gmail.com">cjmoreno80@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/carlos-moreno-sg" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="chips">
+      <span class="chip">Remoto · LATAM</span>
+      <span class="chip">36–40 h/semana</span>
+      <span class="chip">Español nativo · inglés técnico de lectura</span>
+      <span class="chip">Certificado Google Data Analytics</span>
+    </div>
+  </div>
+
+  <section id="casos">
+    <div class="wrap">
+      <h2>Casos</h2>
+      <p class="sub">Problemas reales de negocio, resueltos con herramientas que hoy están funcionando.</p>
+
+      <article class="case">
+        <div>
+          <span class="tag">SaaS · Servicios industriales · 2026</span>
+          <h3>Cotizador Industrial</h3>
+          <dl>
+            <div><dt>Problema</dt><dd>Los talleres que sirven a la minería cotizan en Excel, coordinan por WhatsApp y nunca saben cuánto ganaron realmente en cada orden de trabajo.</dd></div>
+            <div><dt>Qué construí</dt><dd>Un sistema que arma el precio de cada servicio en segundos, genera la cotización en PDF con versiones, planifica las órdenes de trabajo y deja que el taller registre horas y materiales reales desde el teléfono. Al cerrar la orden muestra el margen real contra el cotizado.</dd></div>
+            <div><dt>Herramientas</dt><dd class="tools"><span>Claude Code</span><span>Supabase</span><span>Vercel</span><span>Next.js</span></dd></div>
+            <div><dt>Resultado</dt><dd class="result">Desarrollado en 2–3 días a partir del problema de un cliente real. Hoy en piloto con una empresa de servicios mecánicos de Antofagasta.</dd></div>
+          </dl>
+        </div>
+        <div class="media">
+          <video src="assets/cotizador.mp4" poster="assets/cotizador-poster.jpg" controls playsinline preload="metadata"></video>
+          <div class="links"><a class="btn" href="https://cotizadorindustrial.vercel.app" target="_blank" rel="noopener">Ver app en vivo</a></div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <span class="tag">SaaS multi-tenant · Retail ferretero · 2026</span>
+          <h3>Catálogo Ferretero</h3>
+          <dl>
+            <div><dt>Problema</dt><dd>Las ferreterías pequeñas no tienen un catálogo digital actualizado para vender por WhatsApp ni precios diferenciados para sus clientes empresa.</dd></div>
+            <div><dt>Qué construí</dt><dd>Un SaaS donde cada ferretería tiene su catálogo público, precios B2B privados y roles de usuario, más un panel de superadministrador con estadísticas. Adaptado a Venezuela: precios en USD y bolívares con tasa BCV configurable y pedidos por WhatsApp.</dd></div>
+            <div><dt>Herramientas</dt><dd class="tools"><span>Next.js</span><span>Supabase</span><span>Vercel</span><span>GitHub Actions</span><span>Claude</span><span>Gemini</span></dd></div>
+            <div><dt>Resultado</dt><dd class="result">Producto propio en producción, con integración continua y control de seguridad de base de datos en cada cambio.</dd></div>
+          </dl>
+        </div>
+        <div class="media">
+          <div class="card" style="padding:28px">
+            <h4>Demo en vivo</h4>
+            <p style="margin-bottom:16px">Recorre el catálogo como lo vería un cliente de la ferretería.</p>
+            <div class="links">
+              <a class="btn primary" href="https://catalogo-ferretero.vercel.app" target="_blank" rel="noopener">Abrir demo</a>
+              <a class="btn" href="https://github.com/CarlosMorenoAD" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div>
+          <span class="tag">Contenido con IA · Gastronomía · 2026</span>
+          <h3>Ricattos: contenido de marca con IA</h3>
+          <dl>
+            <div><dt>Problema</dt><dd>Una heladería y restaurante de Antofagasta necesitaba publicar contenido atractivo todas las semanas sin un equipo de diseño ni producción.</dd></div>
+            <div><dt>Qué hago</dt><dd>Produzco las piezas de imagen y video de la marca con IA y las termino en Photoshop y After Effects. También implementé su sistema de punto de venta (Fudo) en la segunda sucursal y doy soporte técnico mensual.</dd></div>
+            <div><dt>Herramientas</dt><dd class="tools"><span>Midjourney</span><span>Nano Banana</span><span>Kling</span><span>ElevenLabs</span><span>Photoshop</span><span>After Effects</span></dd></div>
+            <div><dt>Resultado</dt><dd class="result">Cliente con contrato mensual de contenido y soporte, activo hoy.</dd></div>
+          </dl>
+        </div>
+        <div class="media">
+          <div class="grid4">
+            <img src="assets/ric_santa.jpg" alt="Pieza navideña: Viejo Pascuero hecho de bolas de helado">
+            <img src="assets/ric_candado.jpg" alt="Pieza 3D: candado sobre la fachada del local">
+            <img src="assets/ric_porque.jpg" alt="Pieza tipográfica de comunicado">
+            <img src="assets/ric_abrimos.jpg" alt="Reel de apertura de sucursal">
+          </div>
+          <div class="links"><a class="btn" href="https://www.instagram.com/ricattosafta/" target="_blank" rel="noopener">Ver Instagram</a></div>
+        </div>
+      </article>
+
+      <h3 style="margin:40px 0 16px">Otros proyectos</h3>
+      <div class="mini">
+        <div class="card"><h4>Generador de voces con IA</h4><p>Herramienta propia hecha en Google AI Studio que uso para las voces en off de mis producciones de video. Escucha una locución generada con ella:</p><audio src="assets/voz-ia.mp3" controls preload="none" style="width:100%;margin-top:12px"></audio></div>
+        <div class="card"><h4>Bot de rendiciones de gastos</h4><p>Bot de Telegram que recibe rendiciones y las registra automáticamente en Google Sheets, sin digitación manual.</p></div>
+        <div class="card"><h4>Trazabilidad de extintores con QR</h4><p>Cada extintor revisado lleva un código QR que registra su historial de mantención, para un cliente de seguridad industrial.</p></div>
+        <div class="card"><h4>Cotizador interno en AppSheet</h4><p>Calculadora de precios por insumos, procesos y márgenes para una gráfica industrial.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="metodo">
+    <div class="wrap">
+      <h2>Cómo trabajo</h2>
+      <p class="sub">Mi ventaja no es solo la tecnología: es haber operado una empresa industrial por dentro.</p>
+      <div class="steps">
+        <div class="card"><h4>Entiendo la operación</h4><p>Antes de programar, mapeo cómo trabaja el equipo hoy: dónde se pierde tiempo, dinero o información.</p></div>
+        <div class="card"><h4>Construyo rápido con IA</h4><p>Desarrollo con IA y low-code para tener una versión funcional en días y ajustarla con el usuario real.</p></div>
+        <div class="card"><h4>Dejo funcionando</h4><p>Entrego la herramienta en producción, documentada y con capacitación, para que no dependa de mí.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <h2>Herramientas</h2>
+      <p class="sub">Las que uso en proyectos reales.</p>
+      <div class="stack">
+        <div class="card"><h4>Desarrollo con IA</h4><p>Claude Code, Claude, Gemini, Google Antigravity, Google AI Studio, AppSheet</p></div>
+        <div class="card"><h4>Stack web</h4><p>Next.js, Node.js, Supabase, MySQL, Docker, Vercel, GitHub, WordPress/WooCommerce</p></div>
+        <div class="card"><h4>Automatización</h4><p>Make, n8n, bots de Telegram, webhooks, Google Sheets</p></div>
+        <div class="card"><h4>Datos y CRM</h4><p>Power BI, Tableau, R, SQL y Python (básico), HubSpot, Notion</p></div>
+        <div class="card"><h4>IA creativa y video</h4><p>Midjourney, Nano Banana, Kling, Runway, ElevenLabs, After Effects, DaVinci Resolve</p></div>
+        <div class="card"><h4>Diseño y producción</h4><p>Photoshop, Illustrator, CorelDRAW, impresión UV, corte en plotter, señalética normada</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="wrap">
+      <h2>Conversemos</h2>
+      <p class="sub">Busco un rol remoto en automatización, desarrollo de soluciones con IA, operaciones digitales o producción creativa con IA.</p>
+      <div class="contact">
+        <a class="btn primary" href="mailto:cjmoreno80@gmail.com">cjmoreno80@gmail.com</a>
+        <a class="btn" href="https://wa.me/56938980905" target="_blank" rel="noopener">WhatsApp +56 9 3898 0905</a>
+        <a class="btn" href="https://www.linkedin.com/in/carlos-moreno-sg" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/CarlosMorenoAD" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://torre.ai/carlosmoreno02" target="_blank" rel="noopener">Torre</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Carlos Moreno · Antofagasta, Chile → Mérida, Venezuela (desde marzo 2027)</div></footer>
+</body>
+</html>
