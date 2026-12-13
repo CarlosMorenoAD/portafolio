@@ -6,9 +6,9 @@
 <title>Carlos Moreno · Portafolio</title>
 <meta name="claude:search" content="Portafolio personal de una sola página, al estilo de una web de producto: secciones a pantalla completa en negro y blanco, titulares grandes, video del cotizador, maqueta de catálogo en un teléfono, galería de piezas de contenido con IA, reproductor de voz, herramientas y contacto.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Construyo herramientas de software con IA en días, no en meses. Automatización, desarrollo con IA y operaciones digitales.">
+<meta name="description" content="Sistemas internos, automatizaciones y operaciones digitales con IA, construidos en días y desplegados listos para operar.">
 <meta property="og:title" content="Carlos Moreno · Software con IA en días, no en meses">
-<meta property="og:description" content="Automatización, desarrollo con IA y operaciones digitales. Casos reales en producción.">
+<meta property="og:description" content="Sistemas internos, automatización y operaciones digitales con IA. Casos reales en producción.">
 <meta property="og:image" content="assets/cotizador-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,7 +57,7 @@ img,video{display:block;max-width:100%}
 .hero .kick{font-size:clamp(17px,2vw,21px);font-weight:600;color:#86868b;margin-bottom:14px}
 .hero h1{font-size:clamp(44px,8.6vw,96px);font-weight:800;max-width:14ch;margin-inline:auto}
 .hero h1 span{background:linear-gradient(90deg,#2997ff,#a78bfa 55%,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lede{font-size:clamp(19px,2.2vw,24px);max-width:36ch;margin:22px auto 0;color:#a1a1a6;line-height:1.35}
+.hero p.lede{font-size:clamp(19px,2.2vw,23px);max-width:44ch;margin:22px auto 0;color:#a1a1a6;line-height:1.35}
 .device{position:relative;margin:clamp(48px,7vw,80px) auto 0;max-width:980px;padding:clamp(8px,1.2vw,14px);border-radius:clamp(18px,2.4vw,30px);background:linear-gradient(#2c2c2e,#121214);box-shadow:0 0 0 1px #3a3a3c inset,0 40px 120px rgba(41,151,255,.18)}
 .device video{width:100%;border-radius:clamp(10px,1.4vw,18px);background:#000;aspect-ratio:16/9;object-fit:cover}
 .device .snd{position:absolute;right:clamp(18px,2.4vw,30px);bottom:clamp(18px,2.4vw,30px);background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;font:500 14px Inter,sans-serif;cursor:pointer;backdrop-filter:blur(10px)}
@@ -148,11 +148,10 @@ img,video{display:block;max-width:100%}
 @media(max-width:760px){.steps{grid-template-columns:1fr}}
 
 /* stack */
-.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#2c2c2e;border-radius:28px;overflow:hidden;margin-top:clamp(40px,6vw,64px)}
+.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#2c2c2e;border-radius:28px;overflow:hidden;margin-top:clamp(40px,6vw,64px)}
 .stack div{background:#111;padding:28px}
 .stack h3{font-size:14px;color:#86868b;font-weight:600;margin:0 0 10px}
 .stack p{margin:0;font-size:18px;line-height:1.45;color:#f5f5f7}
-@media(max-width:860px){.stack{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.stack{grid-template-columns:1fr}}
 
 /* contact */
@@ -166,6 +165,20 @@ img,video{display:block;max-width:100%}
 footer{background:var(--soft);color:var(--grey);font-size:12px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px))}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
+/* added blocks */
+.kl{font-size:13px;font-weight:600;color:var(--blue);margin-bottom:6px}
+.dark .kl{color:var(--blue-d)}
+.kv{margin-bottom:24px}
+.kv p{margin:0}
+.trio.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px}
+@media(max-width:560px){.trio.two{grid-template-columns:1fr}}
+.ck{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px}
+.ck li{padding-left:22px;position:relative;line-height:1.4}
+.ck li::before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:700}
+.psi{margin:4px 0 0;display:grid;gap:2px;font-size:15px}
+.psi dt{font-size:12px;font-weight:600;color:var(--blue);margin-top:8px}
+.psi dd{margin:0;color:var(--grey);line-height:1.4}
+.stack .sec{margin-top:10px;font-size:15px;color:#a1a1a6}
 /* reveal */
 .js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.on{opacity:1;transform:none}
@@ -191,12 +204,12 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <!-- HERO -->
 <section class="dark hero">
   <div class="in">
-    <div class="kick rv">Automatización · Desarrollo con IA · Operaciones digitales</div>
+    <div class="kick rv">Sistemas internos · Automatización · Operaciones digitales con IA</div>
     <h1 class="d rv">Software con IA. <span>En días, no en meses.</span></h1>
-    <p class="lede rv">Diseño la solución, la construyo con IA y low-code, y la dejo funcionando para clientes reales.</p>
+    <p class="lede rv">Entro a la operación, detecto dónde se pierde tiempo o margen y construyo el sistema que lo resuelve: herramientas internas, automatizaciones y activos digitales hechos con IA, código y low-code, y desplegados listos para operar.</p>
     <div class="btns rv">
-      <a class="b" href="#cotizador">Ver los proyectos</a>
-      <a class="b ghost" href="#contacto">Conversemos</a>
+      <a class="b" href="#cotizador">Ver casos</a>
+      <a class="b ghost" href="#contacto">Plantear un desafío</a>
     </div>
     <div class="device rv">
       <video id="hv" src="assets/cotizador.mp4" poster="assets/cotizador-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
@@ -204,9 +217,9 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     </div>
     <div class="base"></div>
     <div class="facts">
-      <div class="rv"><b>2–3 días</b><span>para el primer cotizador funcional</span></div>
-      <div class="rv"><b>10+ años</b><span>en producción gráfica e industrial</span></div>
-      <div class="rv"><b>36–40 h</b><span>semanales disponibles, 100 % remoto</span></div>
+      <div class="rv"><b>2–3 días</b><span>del problema real a la primera versión funcional</span></div>
+      <div class="rv"><b>10+ años</b><span>dentro de la producción gráfica industrial para minería</span></div>
+      <div class="rv"><b>100 % remoto</b><span>dedicación completa · horario compatible con América (GMT−3 / −4)</span></div>
     </div>
   </div>
 </section>
@@ -217,10 +230,11 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <div class="center">
       <div class="label hl rv">Cotizador Industrial</div>
       <h2 class="d rv">Cotiza en segundos. Conoce tu margen real.</h2>
-      <p class="intro muted rv">Los talleres que sirven a la minería cotizan en Excel, coordinan por WhatsApp y nunca saben cuánto ganaron en cada orden. Construí el sistema que lo resuelve.</p>
+      <p class="intro muted rv">Un sistema para talleres que sirven a la minería: desde el precio de cada servicio hasta la orden de trabajo cerrada, con su margen real.</p>
     </div>
     <div class="split" style="margin-top:clamp(40px,6vw,72px)">
       <div class="panel rv">
+        <div class="kl">Lo que construí</div>
         <div class="big">2–3 días</div>
         <p class="muted" style="margin:6px 0 0">desde el problema del cliente hasta la app funcionando.</p>
         <ul class="flow">
@@ -231,7 +245,9 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         </ul>
       </div>
       <div class="rv">
-        <h3 class="d" style="font-size:clamp(28px,3.4vw,40px)">Hoy en piloto con una empresa de servicios mecánicos de Antofagasta.</h3>
+        <div class="kv"><div class="kl">Problema operativo</div><p>Cotizaciones armadas a mano en Excel, coordinación por WhatsApp, tiempos muertos entre cotizar y ejecutar, y un margen que nadie conoce al cerrar la orden.</p></div>
+        <div class="kv"><div class="kl">Arquitectura</div><p>Aplicación web en Next.js sobre Supabase (base de datos y usuarios), desplegada en Vercel y desarrollada con Claude Code.</p></div>
+        <div class="kv"><div class="kl">Estado actual</div><h3 class="d" style="font-size:clamp(26px,3vw,36px)">En piloto con una empresa de servicios mecánicos de Antofagasta.</h3></div>
         <div class="tags" style="justify-content:flex-start"><span>Claude Code</span><span>Next.js</span><span>Supabase</span><span>Vercel</span></div>
         <div class="btns" style="justify-content:flex-start">
           <a class="b" href="https://cotizadorindustrial.vercel.app" target="_blank" rel="noopener">Ver app en vivo</a>
@@ -248,10 +264,10 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <div>
       <div class="label hl rv">Catálogo Ferretero · SaaS propio</div>
       <h2 class="d rv">La ferretería entera, en el bolsillo del cliente.</h2>
-      <p class="intro muted rv">Cada ferretería tiene su catálogo público, precios B2B privados y roles de usuario. Pensado para Venezuela: precios en USD y bolívares con tasa BCV configurable y pedidos directos por WhatsApp.</p>
-      <div class="trio rv" style="grid-template-columns:1fr 1fr;margin-top:36px">
-        <div><h3>Multi-tenant</h3><p>Un panel de superadministrador con estadísticas de todas las tiendas.</p></div>
-        <div><h3>En producción</h3><p>Integración continua y control de seguridad de la base de datos en cada cambio.</p></div>
+      <p class="intro muted rv">Un SaaS propio para ferreterías, pensado para Venezuela: el cliente ve precios actualizados y pide por WhatsApp; el negocio administra todo desde un panel.</p>
+      <div class="trio two rv">
+        <div><h3>Para el negocio</h3><ul class="ck"><li>Catálogo público siempre actualizado</li><li>Precios en USD y bolívares con tasa BCV configurable</li><li>Pedidos directos por WhatsApp</li><li>Precios B2B privados para clientes empresa</li></ul></div>
+        <div><h3>La ingeniería detrás</h3><ul class="ck"><li>Arquitectura multi-tenant: cada ferretería aislada</li><li>Roles de usuario y panel de superadministrador</li><li>Compras, proveedores, crédito y libros fiscales con IGTF</li><li>CI/CD con GitHub Actions y control de seguridad de la base de datos en cada cambio</li></ul></div>
       </div>
       <div class="tags rv" style="justify-content:flex-start"><span>Next.js</span><span>Supabase</span><span>Vercel</span><span>GitHub Actions</span><span>Claude</span><span>Gemini</span></div>
       <div class="btns rv" style="justify-content:flex-start">
@@ -269,7 +285,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
           <div class="wa">Enviar pedido por WhatsApp</div>
         </div></div>
       </div>
-      <p class="note">Ilustración de la interfaz con datos de ejemplo.</p>
+      <p class="note">Vista de demostración: «Ferretería El Tornillo» con datos de ejemplo.</p>
     </div>
   </div>
 </section>
@@ -314,12 +330,12 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <div class="in">
     <div class="center">
       <div class="label hl rv">Más proyectos</div>
-      <h2 class="d rv">Automatizaciones que ahorran horas.</h2>
+      <h2 class="d rv">Automatizaciones que quitan trabajo manual.</h2>
     </div>
     <div class="tiles">
-      <div class="tile rv"><div class="ic" style="background:#229ed9">✈︎</div><h3>Bot de rendiciones</h3><p>Bot de Telegram que recibe rendiciones de gastos y las registra en Google Sheets, sin digitación manual.</p></div>
-      <div class="tile rv"><div class="ic" style="background:#e8453c">▣</div><h3>Extintores con QR</h3><p>Cada extintor revisado lleva un código QR con su historial de mantención, para un cliente de seguridad industrial.</p></div>
-      <div class="tile rv"><div class="ic" style="background:#34a853">∑</div><h3>Cotizador en AppSheet</h3><p>Calculadora de precios por insumos, procesos y márgenes para una gráfica industrial.</p></div>
+      <div class="tile rv"><div class="ic" style="background:#229ed9">✈︎</div><h3>Bot de rendiciones</h3><dl class="psi"><dt>Problema</dt><dd>Gastos de terreno que llegan sueltos y alguien debe digitar después.</dd><dt>Solución</dt><dd>Bot de Telegram que recibe cada rendición en el chat.</dd><dt>Flujo</dt><dd>Envío por Telegram → registro automático en Google Sheets → planilla lista para revisar.</dd></dl></div>
+      <div class="tile rv"><div class="ic" style="background:#e8453c">▣</div><h3>Extintores con QR</h3><dl class="psi"><dt>Problema</dt><dd>Historial de mantención en papel, difícil de verificar en terreno.</dd><dt>Solución</dt><dd>Código QR en cada extintor revisado, para una empresa de seguridad industrial.</dd><dt>Flujo</dt><dd>Escanear el equipo → ver su historial de mantención al instante.</dd></dl></div>
+      <div class="tile rv"><div class="ic" style="background:#34a853">∑</div><h3>Cotizador en AppSheet</h3><dl class="psi"><dt>Problema</dt><dd>Precios de una gráfica industrial calculados a mano, sin reglas comunes.</dd><dt>Solución</dt><dd>App interna en AppSheet con insumos, procesos y márgenes.</dd><dt>Flujo</dt><dd>Elegir producto → sumar insumos y procesos → precio con margen definido.</dd></dl></div>
     </div>
   </div>
 </section>
@@ -328,7 +344,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section class="ch">
   <div class="in">
     <div class="label hl rv">Cómo trabajo</div>
-    <h2 class="d rv">No solo tecnología. Operé una empresa industrial por dentro.</h2>
+    <h2 class="d rv">No solo tecnología. Conozco la operación industrial desde dentro.</h2>
     <div class="steps">
       <div class="rv"><h3>Entiendo la operación.</h3><p>Antes de programar, mapeo cómo trabaja el equipo hoy: dónde se pierde tiempo, dinero o información.</p></div>
       <div class="rv"><h3>Construyo rápido con IA.</h3><p>Desarrollo con IA y low-code para tener una versión funcional en días y ajustarla con el usuario real.</p></div>
@@ -342,17 +358,15 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <div class="in">
     <div class="center">
       <div class="label rv" style="color:var(--blue-d)">Herramientas</div>
-      <h2 class="d rv">Las que uso en proyectos reales.</h2>
+      <h2 class="d rv">Capacidades, con las herramientas que uso a diario.</h2>
     </div>
     <div class="stack rv">
-      <div><h3>Desarrollo con IA</h3><p>Claude Code, Claude, Gemini, Google Antigravity, Google AI Studio, AppSheet</p></div>
-      <div><h3>Stack web</h3><p>Next.js, Node.js, Supabase, MySQL, Docker, Vercel, GitHub, WordPress / WooCommerce</p></div>
-      <div><h3>Automatización</h3><p>Make, n8n, bots de Telegram, webhooks, Google Sheets</p></div>
-      <div><h3>Datos y CRM</h3><p>Power BI, Tableau, R, SQL y Python básico, HubSpot, Notion</p></div>
-      <div><h3>IA creativa y video</h3><p>Midjourney, Nano Banana, Kling, Runway, ElevenLabs, After Effects, DaVinci Resolve</p></div>
-      <div><h3>Diseño y producción</h3><p>Photoshop, Illustrator, CorelDRAW, impresión UV, corte en plotter, señalética normada</p></div>
+      <div><h3>Desarrollo con IA y arquitectura web</h3><p>Claude Code, Claude, Gemini, Google Antigravity, Google AI Studio</p><p class="sec">Next.js, Node.js, Supabase, MySQL, Docker, Vercel, GitHub Actions, WordPress / WooCommerce</p></div>
+      <div><h3>Automatización e integraciones</h3><p>Make, n8n, AppSheet, bots de Telegram, webhooks, Google Sheets</p><p class="sec">Flujos entre formularios, mensajería, planillas y bases de datos</p></div>
+      <div><h3>Datos y operación</h3><p>Power BI, Tableau, R, SQL y Python básico, Google Data Analytics</p><p class="sec">HubSpot, Notion, Fudo (punto de venta) · jefatura de producción en gráfica industrial</p></div>
+      <div><h3>Producción creativa con IA</h3><p>Midjourney, Nano Banana, Kling, Runway, ElevenLabs, After Effects, DaVinci Resolve</p><p class="sec">Photoshop, Illustrator, CorelDRAW · impresión UV, corte en plotter, señalética normada</p></div>
     </div>
-    <p class="muted rv" style="text-align:center;margin-top:28px;font-size:15px">Certificado Google Data Analytics · Español nativo · Inglés técnico de lectura</p>
+    <p class="muted rv" style="text-align:center;margin-top:28px;font-size:15px">Certificado Google Data Analytics · Español nativo · Inglés básico (lectura técnica)</p>
   </div>
 </section>
 
@@ -360,8 +374,8 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section class="ch dark contact" id="contacto" style="border-top:1px solid #1d1d1f">
   <div class="in">
     <h2 class="d rv">Conversemos.</h2>
-    <p class="intro rv" style="margin-inline:auto;color:#a1a1a6">Busco un rol remoto en automatización, desarrollo de soluciones con IA, operaciones digitales o producción creativa con IA.</p>
-    <div class="btns rv"><a class="b" href="mailto:cjmoreno80@gmail.com">Escríbeme</a></div>
+    <p class="intro rv" style="margin-inline:auto;color:#a1a1a6">Si hay un proceso que hoy depende de planillas, WhatsApp y trabajo manual, probablemente se puede convertir en un sistema. Colaboro de forma remota con equipos y empresas en sistemas internos, automatización y operaciones digitales.</p>
+    <div class="btns rv"><a class="b" href="mailto:cjmoreno80@gmail.com">Escribir un correo</a></div>
     <div class="chan">
       <a class="rv" href="mailto:cjmoreno80@gmail.com"><small>Correo</small><b>cjmoreno80@gmail.com</b></a>
       <a class="rv" href="https://wa.me/56938980905" target="_blank" rel="noopener"><small>WhatsApp</small><b>+56 9 3898 0905</b></a>
@@ -373,7 +387,7 @@ footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </section>
 </main>
 
-<footer><div class="in"><span>Carlos Moreno · Antofagasta, Chile → Mérida, Venezuela desde marzo 2027</span><span>Hecho con IA, como todo lo demás.</span></div></footer>
+<footer><div class="in"><span>Carlos Moreno · Operación 100 % remota desde Latinoamérica</span><span>Hecho con IA, como todo lo demás.</span></div></footer>
 
 <script>
 {
