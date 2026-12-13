@@ -2,231 +2,414 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carlos Moreno · Portafolio</title>
-<meta name="claude:search" content="Portafolio profesional de una sola página con casos de proyectos de software y automatización hechos con IA. Muestra un video del cotizador, una demo de catálogo, piezas de contenido con IA, el método de trabajo, herramientas y contacto. Similar a un sitio personal o CV en línea.">
+<meta name="claude:search" content="Portafolio personal de una sola página, al estilo de una web de producto: secciones a pantalla completa en negro y blanco, titulares grandes, video del cotizador, maqueta de catálogo en un teléfono, galería de piezas de contenido con IA, reproductor de voz, herramientas y contacto.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Construyo herramientas de software con IA en días, no en meses. Automatización, desarrollo con IA y operaciones digitales.">
+<meta property="og:title" content="Carlos Moreno · Software con IA en días, no en meses">
+<meta property="og:description" content="Automatización, desarrollo con IA y operaciones digitales. Casos reales en producción.">
+<meta property="og:image" content="assets/cotizador-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f5f7fb; --surface:#ffffff; --ink:#0f1b33; --muted:#5a6680; --line:#e2e7f0;
-  --brand:#0b47b8; --brand-ink:#ffffff; --accent:#e8f0ff; --ok:#14935a;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0b1220; --surface:#131c2e; --ink:#e8edf7; --muted:#9aa6bd; --line:#24304a;
-    --brand:#4d8bff; --brand-ink:#0b1220; --accent:#17233b; --ok:#3ccf8e;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0b1220; --surface:#131c2e; --ink:#e8edf7; --muted:#9aa6bd; --line:#24304a;
-  --brand:#4d8bff; --brand-ink:#0b1220; --accent:#17233b; --ok:#3ccf8e;
-}
-*{box-sizing:border-box}
+/* VOICE work, presented like a product launch page
+   IDEA a product keynote site: each project is a "product" with its own full-width chapter
+   PICTURE the cotizador promo video framed as a device in the hero; a phone mock for the catálogo; a gallery for Ricattos
+   COLOUR black #000 and light grey #f5f5f7 chapters, white, one blue #0071e3 for actions, warm orange for Ricattos
+   TYPE Inter Tight 700-800 display, Inter text
+   LAYOUT laptop: centred giant headline, media full-width beneath; phone: same order, stacked */
+:root{--blue:#0071e3;--blue-d:#2997ff;--ink:#1d1d1f;--grey:#6e6e73;--soft:#f5f5f7;--line:#d2d2d7;--warm:#ff7a1a}
+*{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:var(--brand);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
-.logo{font-weight:800;letter-spacing:-.02em;color:var(--ink)}
-nav a{color:var(--muted);font-weight:500;margin-left:18px;font-size:.95rem}
-nav a:hover{color:var(--ink);text-decoration:none}
-@media (max-width:640px){nav a:not(.cta-link){display:none}}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;font-weight:600;font-size:.98rem;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
-.btn:hover{text-decoration:none;border-color:var(--brand)}
-.btn.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
-.hero{padding:72px 0 48px}
-.eyebrow{color:var(--brand);font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
-h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;letter-spacing:-.03em;margin:12px 0 18px;font-weight:800}
-.lead{font-size:1.15rem;color:var(--muted);max-width:720px}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.chip{background:var(--accent);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:500}
-section{padding:56px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.02em;margin:0 0 8px}
-.sub{color:var(--muted);margin:0 0 32px;max-width:680px}
-.case{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;margin-bottom:24px;display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
-@media (max-width:860px){.case{grid-template-columns:1fr;padding:20px}}
-.case h3{font-size:1.35rem;margin:6px 0 12px;letter-spacing:-.01em}
-.tag{display:inline-block;font-size:.78rem;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.06em}
-dl{margin:0;display:grid;gap:12px}
-dt{font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-dd{margin:2px 0 0}
-.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.tools span{font-size:.8rem;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--muted)}
-.media video,.media img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:#000}
-.media .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.grid4 img{aspect-ratio:3/4;object-fit:cover;background:var(--accent)}
-.result{background:var(--accent);border-radius:10px;padding:12px 14px;font-weight:500}
-.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
-.card h4{margin:0 0 6px;font-size:1.05rem}
-.card p{margin:0;color:var(--muted);font-size:.95rem}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.steps .card{position:relative;padding-top:52px}
-.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:16px;left:20px;width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700;display:grid;place-items:center;font-size:.9rem}
-.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.stack .card p{color:var(--ink)}
-.contact{display:flex;flex-wrap:wrap;gap:10px}
-footer{padding:32px 0 48px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Inter,-apple-system,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.in{max-width:1080px;margin:0 auto;padding-left:max(5vw,20px,env(safe-area-inset-left,0px));padding-right:max(5vw,20px,env(safe-area-inset-right,0px))}
+.d{font-family:"Inter Tight",Inter,-apple-system,"SF Pro Display",sans-serif;letter-spacing:-.025em;line-height:1.05;font-weight:700;margin:0}
+.dark{background:#000;color:#f5f5f7}
+.soft{background:var(--soft)}
+.dark .muted{color:#86868b}
+.muted{color:var(--grey)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(22,22,23,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);color:#e8e8ed;padding-top:env(safe-area-inset-top,0px)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;height:48px;font-size:13px}
+.nav .brand{font-weight:600;font-size:14px;color:#fff}
+.nav nav{display:flex;gap:26px}
+.nav nav a{opacity:.82}
+.nav nav a:hover{opacity:1}
+.nav .pill{background:var(--blue);color:#fff;padding:5px 13px;border-radius:999px;opacity:1}
+@media(max-width:680px){.nav nav a:not(.pill){display:none}}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:28px}
+.b{display:inline-flex;align-items:center;gap:6px;padding:12px 22px;border-radius:999px;font-size:17px;font-weight:500;background:var(--blue);color:#fff;transition:background .2s}
+.b:hover{background:#0077ed}
+.b.ghost{background:transparent;color:var(--blue);padding-inline:4px}
+.dark .b.ghost{color:var(--blue-d)}
+.b.ghost:hover{text-decoration:underline}
+.b.ghost::after{content:"›";font-size:22px;line-height:0;transform:translateY(1px)}
+
+/* hero */
+.hero{text-align:center;padding-block:clamp(56px,9vw,110px) 0;overflow:hidden}
+.hero .kick{font-size:clamp(17px,2vw,21px);font-weight:600;color:#86868b;margin-bottom:14px}
+.hero h1{font-size:clamp(44px,8.6vw,96px);font-weight:800;max-width:14ch;margin-inline:auto}
+.hero h1 span{background:linear-gradient(90deg,#2997ff,#a78bfa 55%,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lede{font-size:clamp(19px,2.2vw,24px);max-width:36ch;margin:22px auto 0;color:#a1a1a6;line-height:1.35}
+.device{position:relative;margin:clamp(48px,7vw,80px) auto 0;max-width:980px;padding:clamp(8px,1.2vw,14px);border-radius:clamp(18px,2.4vw,30px);background:linear-gradient(#2c2c2e,#121214);box-shadow:0 0 0 1px #3a3a3c inset,0 40px 120px rgba(41,151,255,.18)}
+.device video{width:100%;border-radius:clamp(10px,1.4vw,18px);background:#000;aspect-ratio:16/9;object-fit:cover}
+.device .snd{position:absolute;right:clamp(18px,2.4vw,30px);bottom:clamp(18px,2.4vw,30px);background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:8px 14px;font:500 14px Inter,sans-serif;cursor:pointer;backdrop-filter:blur(10px)}
+.base{height:clamp(14px,2vw,22px);max-width:1080px;margin:0 auto;background:linear-gradient(#3a3a3c,#1c1c1e);border-radius:0 0 30px 30px;position:relative}
+.base::after{content:"";position:absolute;left:50%;top:0;width:16%;height:40%;transform:translateX(-50%);background:#121214;border-radius:0 0 10px 10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:clamp(48px,7vw,84px);text-align:center}
+.facts b{display:block;font:800 clamp(40px,6vw,64px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;color:#fff}
+.facts span{display:block;margin-top:8px;color:#86868b;font-size:15px}
+@media(max-width:600px){.facts{grid-template-columns:1fr;gap:28px}}
+
+/* chapters */
+.ch{padding-block:clamp(72px,10vw,130px)}
+.ch .label{font-weight:600;font-size:clamp(17px,1.8vw,21px);margin-bottom:10px}
+.ch h2{font-size:clamp(38px,6.4vw,72px);max-width:16ch}
+.ch .center{text-align:center}
+.ch .center h2,.ch .center .intro{margin-inline:auto}
+.intro{font-size:clamp(19px,2vw,23px);max-width:40ch;margin-top:20px;line-height:1.4}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(40px,6vw,72px)}
+.trio h3{font-size:14px;font-weight:600;color:var(--grey);margin:0 0 8px}
+.dark .trio h3{color:#86868b}
+.trio p{margin:0}
+@media(max-width:760px){.trio{grid-template-columns:1fr}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;justify-content:center}
+.tags span{font-size:14px;padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.dark .tags span{background:#1d1d1f;border-color:#333;color:#d2d2d7}
+.hl{color:var(--blue)}
+
+/* cotizador */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:28px;padding:clamp(24px,3.4vw,40px)}
+.panel .big{font:800 clamp(56px,8vw,88px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.04em;background:linear-gradient(135deg,#0071e3,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.flow{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.flow li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;font-size:16px}
+.flow i{width:36px;height:36px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:18px}
+
+/* phone */
+.phonewrap{display:flex;justify-content:center}
+.phone{width:min(300px,78vw);aspect-ratio:9/19;border-radius:48px;background:#1d1d1f;padding:12px;box-shadow:0 0 0 2px #3a3a3c inset,0 30px 80px rgba(0,0,0,.18)}
+.scr{height:100%;border-radius:38px;background:#fff;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.scr .isl{width:34%;height:24px;background:#000;border-radius:20px;margin:10px auto 4px}
+.scr header{padding:8px 16px 10px;border-bottom:1px solid #eee}
+.scr header b{font:700 17px "Inter Tight",Inter,sans-serif;display:block}
+.scr header small{font-size:11px;color:#6e6e73}
+.rate{margin:10px 16px 6px;font-size:11px;background:#f0f6ff;color:#0058b0;border-radius:8px;padding:6px 10px}
+.prods{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 12px;flex:1}
+.pr{border:1px solid #eee;border-radius:12px;padding:8px;font-size:11px;line-height:1.3}
+.pr .th{height:56px;border-radius:8px;margin-bottom:6px;display:grid;place-items:center}
+.pr .th svg{width:30px;height:30px}
+.pr b{display:block;font-size:12px}
+.pr em{font-style:normal;color:#6e6e73}
+.wa{margin:8px 12px 14px;background:#25d366;color:#fff;text-align:center;border-radius:12px;padding:10px;font-size:13px;font-weight:600}
+.note{font-size:12px;color:var(--grey);text-align:center;margin-top:14px}
+
+/* gallery */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(36px,5vw,56px) max(5vw,20px) 12px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 clamp(240px,30vw,340px);margin:0;scroll-snap-align:center}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;background:#1d1d1f}
+.gal figcaption{font-size:14px;color:#86868b;margin-top:10px}
+.galnav{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.galnav button{width:44px;height:44px;border-radius:50%;border:0;background:#333336;color:#fff;font-size:20px;cursor:pointer}
+.galnav button:hover{background:#48484a}
+
+/* voice */
+.voice{background:radial-gradient(120% 90% at 50% 0%,#1e1b4b 0%,#000 65%);color:#f5f5f7;text-align:center}
+.player{margin:clamp(40px,6vw,64px) auto 0;max-width:620px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:28px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.play{width:68px;height:68px;border-radius:50%;border:0;background:#fff;color:#000;cursor:pointer;display:grid;place-items:center}
+.play svg{width:26px;height:26px}
+.bars{display:flex;align-items:center;gap:3px;height:56px}
+.bars span{flex:1;background:linear-gradient(#a78bfa,#2997ff);border-radius:3px;height:20%;transition:height .12s}
+.ptxt{grid-column:1/-1;text-align:left;font-size:14px;color:#a1a1a6;display:flex;justify-content:space-between}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,6vw,64px)}
+.tile{background:#fff;border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:10px}
+.tile h3{font:700 24px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+.tile p{margin:0;color:var(--grey);font-size:16px}
+.tile .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:20px}
+@media(max-width:860px){.tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}}
+
+/* method */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(40px,6vw,72px)}
+.steps div{border-top:2px solid var(--ink);padding-top:18px}
+.steps h3{font:700 clamp(24px,2.6vw,30px)/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.steps p{margin:0;color:var(--grey)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#2c2c2e;border-radius:28px;overflow:hidden;margin-top:clamp(40px,6vw,64px)}
+.stack div{background:#111;padding:28px}
+.stack h3{font-size:14px;color:#86868b;font-weight:600;margin:0 0 10px}
+.stack p{margin:0;font-size:18px;line-height:1.45;color:#f5f5f7}
+@media(max-width:860px){.stack{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.stack{grid-template-columns:1fr}}
+
+/* contact */
+.contact{text-align:center}
+.contact h2{font-size:clamp(56px,11vw,120px);margin-inline:auto}
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:48px}
+.chan a{background:#1d1d1f;border-radius:20px;padding:22px;text-align:left;transition:background .2s}
+.chan a:hover{background:#2c2c2e}
+.chan small{display:block;color:#86868b;font-size:13px;margin-bottom:4px}
+.chan b{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+footer{background:var(--soft);color:var(--grey);font-size:12px;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px))}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="#">Carlos Moreno</a>
+<header class="nav">
+  <div class="in">
+    <a class="brand" href="#">Carlos Moreno</a>
     <nav>
-      <a href="#casos">Casos</a>
-      <a href="#metodo">Cómo trabajo</a>
-      <a href="#stack">Herramientas</a>
-      <a class="cta-link" href="#contacto">Contacto</a>
+      <a href="#cotizador">Cotizador</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#contenido">Contenido IA</a>
+      <a href="#herramientas">Herramientas</a>
+      <a class="pill" href="#contacto">Contacto</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap hero">
-    <div class="eyebrow">Automatización · Desarrollo con IA · Operaciones digitales</div>
-    <h1>Construyo herramientas de software con IA en días, no en meses.</h1>
-    <p class="lead">Diseño la solución, la desarrollo con IA (Claude Code, Gemini, Google AI Studio) y automatización low-code (Make, n8n), y la dejo funcionando para clientes reales. Detrás hay más de 10 años en producción gráfica e industrial para el sector minero de Antofagasta, Chile.</p>
-    <div class="cta">
-      <a class="btn primary" href="#casos">Ver casos</a>
-      <a class="btn" href="mailto:cjmoreno80@gmail.com">cjmoreno80@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/carlos-moreno-sg" target="_blank" rel="noopener">LinkedIn</a>
+<!-- HERO -->
+<section class="dark hero">
+  <div class="in">
+    <div class="kick rv">Automatización · Desarrollo con IA · Operaciones digitales</div>
+    <h1 class="d rv">Software con IA. <span>En días, no en meses.</span></h1>
+    <p class="lede rv">Diseño la solución, la construyo con IA y low-code, y la dejo funcionando para clientes reales.</p>
+    <div class="btns rv">
+      <a class="b" href="#cotizador">Ver los proyectos</a>
+      <a class="b ghost" href="#contacto">Conversemos</a>
     </div>
-    <div class="chips">
-      <span class="chip">Remoto · LATAM</span>
-      <span class="chip">36–40 h/semana</span>
-      <span class="chip">Español nativo · inglés técnico de lectura</span>
-      <span class="chip">Certificado Google Data Analytics</span>
+    <div class="device rv">
+      <video id="hv" src="assets/cotizador.mp4" poster="assets/cotizador-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <button class="snd" id="snd" type="button">Activar sonido</button>
+    </div>
+    <div class="base"></div>
+    <div class="facts">
+      <div class="rv"><b>2–3 días</b><span>para el primer cotizador funcional</span></div>
+      <div class="rv"><b>10+ años</b><span>en producción gráfica e industrial</span></div>
+      <div class="rv"><b>36–40 h</b><span>semanales disponibles, 100 % remoto</span></div>
     </div>
   </div>
+</section>
 
-  <section id="casos">
-    <div class="wrap">
-      <h2>Casos</h2>
-      <p class="sub">Problemas reales de negocio, resueltos con herramientas que hoy están funcionando.</p>
-
-      <article class="case">
-        <div>
-          <span class="tag">SaaS · Servicios industriales · 2026</span>
-          <h3>Cotizador Industrial</h3>
-          <dl>
-            <div><dt>Problema</dt><dd>Los talleres que sirven a la minería cotizan en Excel, coordinan por WhatsApp y nunca saben cuánto ganaron realmente en cada orden de trabajo.</dd></div>
-            <div><dt>Qué construí</dt><dd>Un sistema que arma el precio de cada servicio en segundos, genera la cotización en PDF con versiones, planifica las órdenes de trabajo y deja que el taller registre horas y materiales reales desde el teléfono. Al cerrar la orden muestra el margen real contra el cotizado.</dd></div>
-            <div><dt>Herramientas</dt><dd class="tools"><span>Claude Code</span><span>Supabase</span><span>Vercel</span><span>Next.js</span></dd></div>
-            <div><dt>Resultado</dt><dd class="result">Desarrollado en 2–3 días a partir del problema de un cliente real. Hoy en piloto con una empresa de servicios mecánicos de Antofagasta.</dd></div>
-          </dl>
+<!-- COTIZADOR -->
+<section class="ch soft" id="cotizador">
+  <div class="in">
+    <div class="center">
+      <div class="label hl rv">Cotizador Industrial</div>
+      <h2 class="d rv">Cotiza en segundos. Conoce tu margen real.</h2>
+      <p class="intro muted rv">Los talleres que sirven a la minería cotizan en Excel, coordinan por WhatsApp y nunca saben cuánto ganaron en cada orden. Construí el sistema que lo resuelve.</p>
+    </div>
+    <div class="split" style="margin-top:clamp(40px,6vw,72px)">
+      <div class="panel rv">
+        <div class="big">2–3 días</div>
+        <p class="muted" style="margin:6px 0 0">desde el problema del cliente hasta la app funcionando.</p>
+        <ul class="flow">
+          <li><i>⚙︎</i><span><b>Precio en segundos.</b> Arma el costo de cada servicio con insumos, horas y margen.</span></li>
+          <li><i>⎙</i><span><b>Cotización en PDF</b> con control de versiones.</span></li>
+          <li><i>▦</i><span><b>Órdenes de trabajo</b> planificadas, con horas y materiales reales registrados desde el teléfono.</span></li>
+          <li><i>↗</i><span><b>Margen real vs. cotizado</b> al cerrar cada orden.</span></li>
+        </ul>
+      </div>
+      <div class="rv">
+        <h3 class="d" style="font-size:clamp(28px,3.4vw,40px)">Hoy en piloto con una empresa de servicios mecánicos de Antofagasta.</h3>
+        <div class="tags" style="justify-content:flex-start"><span>Claude Code</span><span>Next.js</span><span>Supabase</span><span>Vercel</span></div>
+        <div class="btns" style="justify-content:flex-start">
+          <a class="b" href="https://cotizadorindustrial.vercel.app" target="_blank" rel="noopener">Ver app en vivo</a>
+          <a class="b ghost" href="#hv">Ver el video</a>
         </div>
-        <div class="media">
-          <video src="assets/cotizador.mp4" poster="assets/cotizador-poster.jpg" controls playsinline preload="metadata"></video>
-          <div class="links"><a class="btn" href="https://cotizadorindustrial.vercel.app" target="_blank" rel="noopener">Ver app en vivo</a></div>
-        </div>
-      </article>
-
-      <article class="case">
-        <div>
-          <span class="tag">SaaS multi-tenant · Retail ferretero · 2026</span>
-          <h3>Catálogo Ferretero</h3>
-          <dl>
-            <div><dt>Problema</dt><dd>Las ferreterías pequeñas no tienen un catálogo digital actualizado para vender por WhatsApp ni precios diferenciados para sus clientes empresa.</dd></div>
-            <div><dt>Qué construí</dt><dd>Un SaaS donde cada ferretería tiene su catálogo público, precios B2B privados y roles de usuario, más un panel de superadministrador con estadísticas. Adaptado a Venezuela: precios en USD y bolívares con tasa BCV configurable y pedidos por WhatsApp.</dd></div>
-            <div><dt>Herramientas</dt><dd class="tools"><span>Next.js</span><span>Supabase</span><span>Vercel</span><span>GitHub Actions</span><span>Claude</span><span>Gemini</span></dd></div>
-            <div><dt>Resultado</dt><dd class="result">Producto propio en producción, con integración continua y control de seguridad de base de datos en cada cambio.</dd></div>
-          </dl>
-        </div>
-        <div class="media">
-          <div class="card" style="padding:28px">
-            <h4>Demo en vivo</h4>
-            <p style="margin-bottom:16px">Recorre el catálogo como lo vería un cliente de la ferretería.</p>
-            <div class="links">
-              <a class="btn primary" href="https://catalogo-ferretero.vercel.app" target="_blank" rel="noopener">Abrir demo</a>
-              <a class="btn" href="https://github.com/CarlosMorenoAD" target="_blank" rel="noopener">GitHub</a>
-            </div>
-          </div>
-        </div>
-      </article>
-
-      <article class="case">
-        <div>
-          <span class="tag">Contenido con IA · Gastronomía · 2026</span>
-          <h3>Ricattos: contenido de marca con IA</h3>
-          <dl>
-            <div><dt>Problema</dt><dd>Una heladería y restaurante de Antofagasta necesitaba publicar contenido atractivo todas las semanas sin un equipo de diseño ni producción.</dd></div>
-            <div><dt>Qué hago</dt><dd>Produzco las piezas de imagen y video de la marca con IA y las termino en Photoshop y After Effects. También implementé su sistema de punto de venta (Fudo) en la segunda sucursal y doy soporte técnico mensual.</dd></div>
-            <div><dt>Herramientas</dt><dd class="tools"><span>Midjourney</span><span>Nano Banana</span><span>Kling</span><span>ElevenLabs</span><span>Photoshop</span><span>After Effects</span></dd></div>
-            <div><dt>Resultado</dt><dd class="result">Cliente con contrato mensual de contenido y soporte, activo hoy.</dd></div>
-          </dl>
-        </div>
-        <div class="media">
-          <div class="grid4">
-            <img src="assets/ric_santa.jpg" alt="Pieza navideña: Viejo Pascuero hecho de bolas de helado">
-            <img src="assets/ric_candado.jpg" alt="Pieza 3D: candado sobre la fachada del local">
-            <img src="assets/ric_porque.jpg" alt="Pieza tipográfica de comunicado">
-            <img src="assets/ric_abrimos.jpg" alt="Reel de apertura de sucursal">
-          </div>
-          <div class="links"><a class="btn" href="https://www.instagram.com/ricattosafta/" target="_blank" rel="noopener">Ver Instagram</a></div>
-        </div>
-      </article>
-
-      <h3 style="margin:40px 0 16px">Otros proyectos</h3>
-      <div class="mini">
-        <div class="card"><h4>Generador de voces con IA</h4><p>Herramienta propia hecha en Google AI Studio que uso para las voces en off de mis producciones de video. Escucha una locución generada con ella:</p><audio src="assets/voz-ia.mp3" controls preload="none" style="width:100%;margin-top:12px"></audio></div>
-        <div class="card"><h4>Bot de rendiciones de gastos</h4><p>Bot de Telegram que recibe rendiciones y las registra automáticamente en Google Sheets, sin digitación manual.</p></div>
-        <div class="card"><h4>Trazabilidad de extintores con QR</h4><p>Cada extintor revisado lleva un código QR que registra su historial de mantención, para un cliente de seguridad industrial.</p></div>
-        <div class="card"><h4>Cotizador interno en AppSheet</h4><p>Calculadora de precios por insumos, procesos y márgenes para una gráfica industrial.</p></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="metodo">
-    <div class="wrap">
-      <h2>Cómo trabajo</h2>
-      <p class="sub">Mi ventaja no es solo la tecnología: es haber operado una empresa industrial por dentro.</p>
-      <div class="steps">
-        <div class="card"><h4>Entiendo la operación</h4><p>Antes de programar, mapeo cómo trabaja el equipo hoy: dónde se pierde tiempo, dinero o información.</p></div>
-        <div class="card"><h4>Construyo rápido con IA</h4><p>Desarrollo con IA y low-code para tener una versión funcional en días y ajustarla con el usuario real.</p></div>
-        <div class="card"><h4>Dejo funcionando</h4><p>Entrego la herramienta en producción, documentada y con capacitación, para que no dependa de mí.</p></div>
+<!-- CATALOGO -->
+<section class="ch" id="catalogo">
+  <div class="in split">
+    <div>
+      <div class="label hl rv">Catálogo Ferretero · SaaS propio</div>
+      <h2 class="d rv">La ferretería entera, en el bolsillo del cliente.</h2>
+      <p class="intro muted rv">Cada ferretería tiene su catálogo público, precios B2B privados y roles de usuario. Pensado para Venezuela: precios en USD y bolívares con tasa BCV configurable y pedidos directos por WhatsApp.</p>
+      <div class="trio rv" style="grid-template-columns:1fr 1fr;margin-top:36px">
+        <div><h3>Multi-tenant</h3><p>Un panel de superadministrador con estadísticas de todas las tiendas.</p></div>
+        <div><h3>En producción</h3><p>Integración continua y control de seguridad de la base de datos en cada cambio.</p></div>
+      </div>
+      <div class="tags rv" style="justify-content:flex-start"><span>Next.js</span><span>Supabase</span><span>Vercel</span><span>GitHub Actions</span><span>Claude</span><span>Gemini</span></div>
+      <div class="btns rv" style="justify-content:flex-start">
+        <a class="b" href="https://catalogo-ferretero.vercel.app" target="_blank" rel="noopener">Abrir demo</a>
+        <a class="b ghost" href="https://github.com/CarlosMorenoAD" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
-  </section>
-
-  <section id="stack">
-    <div class="wrap">
-      <h2>Herramientas</h2>
-      <p class="sub">Las que uso en proyectos reales.</p>
-      <div class="stack">
-        <div class="card"><h4>Desarrollo con IA</h4><p>Claude Code, Claude, Gemini, Google Antigravity, Google AI Studio, AppSheet</p></div>
-        <div class="card"><h4>Stack web</h4><p>Next.js, Node.js, Supabase, MySQL, Docker, Vercel, GitHub, WordPress/WooCommerce</p></div>
-        <div class="card"><h4>Automatización</h4><p>Make, n8n, bots de Telegram, webhooks, Google Sheets</p></div>
-        <div class="card"><h4>Datos y CRM</h4><p>Power BI, Tableau, R, SQL y Python (básico), HubSpot, Notion</p></div>
-        <div class="card"><h4>IA creativa y video</h4><p>Midjourney, Nano Banana, Kling, Runway, ElevenLabs, After Effects, DaVinci Resolve</p></div>
-        <div class="card"><h4>Diseño y producción</h4><p>Photoshop, Illustrator, CorelDRAW, impresión UV, corte en plotter, señalética normada</p></div>
+    <div class="rv">
+      <div class="phonewrap">
+        <div class="phone"><div class="scr">
+          <div class="isl"></div>
+          <header><b>Ferretería El Tornillo</b><small>Catálogo · 248 productos</small></header>
+          <div class="rate">Tasa BCV configurada · precios en USD y Bs</div>
+          <div class="prods" id="prods"></div>
+          <div class="wa">Enviar pedido por WhatsApp</div>
+        </div></div>
       </div>
+      <p class="note">Ilustración de la interfaz con datos de ejemplo.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contacto">
-    <div class="wrap">
-      <h2>Conversemos</h2>
-      <p class="sub">Busco un rol remoto en automatización, desarrollo de soluciones con IA, operaciones digitales o producción creativa con IA.</p>
-      <div class="contact">
-        <a class="btn primary" href="mailto:cjmoreno80@gmail.com">cjmoreno80@gmail.com</a>
-        <a class="btn" href="https://wa.me/56938980905" target="_blank" rel="noopener">WhatsApp +56 9 3898 0905</a>
-        <a class="btn" href="https://www.linkedin.com/in/carlos-moreno-sg" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/CarlosMorenoAD" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://torre.ai/carlosmoreno02" target="_blank" rel="noopener">Torre</a>
-      </div>
+<!-- RICATTOS -->
+<section class="ch dark" id="contenido" style="padding-bottom:clamp(56px,8vw,100px)">
+  <div class="in center">
+    <div class="label rv" style="color:var(--warm)">Ricattos · Heladería y restaurante</div>
+    <h2 class="d rv">Contenido de marca. Hecho con IA.</h2>
+    <p class="intro muted rv">Produzco las piezas de imagen y video con IA y las termino en Photoshop y After Effects. También implementé su punto de venta Fudo en la segunda sucursal y doy soporte técnico mensual.</p>
+  </div>
+  <div class="gal" id="gal">
+    <figure><img src="assets/ric_santa.jpg" alt="Viejo Pascuero hecho de bolas de helado"><figcaption>Campaña navideña</figcaption></figure>
+    <figure><img src="assets/ric_candado.jpg" alt="Candado 3D sobre la fachada del local"><figcaption>Pieza 3D sobre fachada</figcaption></figure>
+    <figure><img src="assets/ric_porque.jpg" alt="Pieza tipográfica de comunicado"><figcaption>Comunicado de marca</figcaption></figure>
+    <figure><img src="assets/ric_abrimos.jpg" alt="Reel de apertura de sucursal"><figcaption>Reel de apertura</figcaption></figure>
+  </div>
+  <div class="galnav"><button type="button" id="gp" aria-label="Anterior">‹</button><button type="button" id="gn" aria-label="Siguiente">›</button></div>
+  <div class="in center">
+    <div class="tags"><span>Midjourney</span><span>Nano Banana</span><span>Kling</span><span>ElevenLabs</span><span>Photoshop</span><span>After Effects</span></div>
+    <div class="btns"><a class="b ghost" href="https://www.instagram.com/ricattosafta/" target="_blank" rel="noopener">Ver Instagram de Ricattos</a></div>
+  </div>
+</section>
+
+<!-- VOZ -->
+<section class="ch voice">
+  <div class="in">
+    <div class="label rv" style="color:#a78bfa">Generador de voces · Google AI Studio</div>
+    <h2 class="d rv" style="margin-inline:auto">Mi propia voz en off. Hecha con IA.</h2>
+    <p class="intro rv" style="margin-inline:auto;color:#a1a1a6">Una herramienta que construí para las locuciones de mis producciones de video. Escucha una generada con ella.</p>
+    <div class="player rv">
+      <button class="play" id="play" type="button" aria-label="Reproducir"><svg viewBox="0 0 24 24" id="pic"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></button>
+      <div class="bars" id="bars"></div>
+      <div class="ptxt"><span>Locución para catálogo</span><span id="pt">0:43</span></div>
+      <audio id="aud" src="assets/voz-ia.mp3" preload="none"></audio>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- OTROS -->
+<section class="ch soft">
+  <div class="in">
+    <div class="center">
+      <div class="label hl rv">Más proyectos</div>
+      <h2 class="d rv">Automatizaciones que ahorran horas.</h2>
+    </div>
+    <div class="tiles">
+      <div class="tile rv"><div class="ic" style="background:#229ed9">✈︎</div><h3>Bot de rendiciones</h3><p>Bot de Telegram que recibe rendiciones de gastos y las registra en Google Sheets, sin digitación manual.</p></div>
+      <div class="tile rv"><div class="ic" style="background:#e8453c">▣</div><h3>Extintores con QR</h3><p>Cada extintor revisado lleva un código QR con su historial de mantención, para un cliente de seguridad industrial.</p></div>
+      <div class="tile rv"><div class="ic" style="background:#34a853">∑</div><h3>Cotizador en AppSheet</h3><p>Calculadora de precios por insumos, procesos y márgenes para una gráfica industrial.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- METODO -->
+<section class="ch">
+  <div class="in">
+    <div class="label hl rv">Cómo trabajo</div>
+    <h2 class="d rv">No solo tecnología. Operé una empresa industrial por dentro.</h2>
+    <div class="steps">
+      <div class="rv"><h3>Entiendo la operación.</h3><p>Antes de programar, mapeo cómo trabaja el equipo hoy: dónde se pierde tiempo, dinero o información.</p></div>
+      <div class="rv"><h3>Construyo rápido con IA.</h3><p>Desarrollo con IA y low-code para tener una versión funcional en días y ajustarla con el usuario real.</p></div>
+      <div class="rv"><h3>Lo dejo funcionando.</h3><p>Entrego en producción, documentado y con capacitación, para que no dependa de mí.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="ch dark" id="herramientas">
+  <div class="in">
+    <div class="center">
+      <div class="label rv" style="color:var(--blue-d)">Herramientas</div>
+      <h2 class="d rv">Las que uso en proyectos reales.</h2>
+    </div>
+    <div class="stack rv">
+      <div><h3>Desarrollo con IA</h3><p>Claude Code, Claude, Gemini, Google Antigravity, Google AI Studio, AppSheet</p></div>
+      <div><h3>Stack web</h3><p>Next.js, Node.js, Supabase, MySQL, Docker, Vercel, GitHub, WordPress / WooCommerce</p></div>
+      <div><h3>Automatización</h3><p>Make, n8n, bots de Telegram, webhooks, Google Sheets</p></div>
+      <div><h3>Datos y CRM</h3><p>Power BI, Tableau, R, SQL y Python básico, HubSpot, Notion</p></div>
+      <div><h3>IA creativa y video</h3><p>Midjourney, Nano Banana, Kling, Runway, ElevenLabs, After Effects, DaVinci Resolve</p></div>
+      <div><h3>Diseño y producción</h3><p>Photoshop, Illustrator, CorelDRAW, impresión UV, corte en plotter, señalética normada</p></div>
+    </div>
+    <p class="muted rv" style="text-align:center;margin-top:28px;font-size:15px">Certificado Google Data Analytics · Español nativo · Inglés técnico de lectura</p>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="ch dark contact" id="contacto" style="border-top:1px solid #1d1d1f">
+  <div class="in">
+    <h2 class="d rv">Conversemos.</h2>
+    <p class="intro rv" style="margin-inline:auto;color:#a1a1a6">Busco un rol remoto en automatización, desarrollo de soluciones con IA, operaciones digitales o producción creativa con IA.</p>
+    <div class="btns rv"><a class="b" href="mailto:cjmoreno80@gmail.com">Escríbeme</a></div>
+    <div class="chan">
+      <a class="rv" href="mailto:cjmoreno80@gmail.com"><small>Correo</small><b>cjmoreno80@gmail.com</b></a>
+      <a class="rv" href="https://wa.me/56938980905" target="_blank" rel="noopener"><small>WhatsApp</small><b>+56 9 3898 0905</b></a>
+      <a class="rv" href="https://www.linkedin.com/in/carlos-moreno-sg" target="_blank" rel="noopener"><small>LinkedIn</small><b>carlos-moreno-sg</b></a>
+      <a class="rv" href="https://github.com/CarlosMorenoAD" target="_blank" rel="noopener"><small>GitHub</small><b>CarlosMorenoAD</b></a>
+      <a class="rv" href="https://torre.ai/carlosmoreno02" target="_blank" rel="noopener"><small>Torre</small><b>carlosmoreno02</b></a>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer><div class="wrap">Carlos Moreno · Antofagasta, Chile → Mérida, Venezuela (desde marzo 2027)</div></footer>
+<footer><div class="in"><span>Carlos Moreno · Antofagasta, Chile → Mérida, Venezuela desde marzo 2027</span><span>Hecho con IA, como todo lo demás.</span></div></footer>
+
+<script>
+{
+  document.documentElement.classList.add('js');
+  const els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(el=>io.observe(el));
+  } else els.forEach(el=>el.classList.add('on'));
+  setTimeout(()=>els.forEach(el=>el.classList.add('on')),4000);
+
+  const v=document.getElementById('hv'),snd=document.getElementById('snd');
+  snd.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}snd.textContent=v.muted?'Activar sonido':'Silenciar'});
+
+  const ico=['🔨','🔧','🪛','🔩'],cols=['#fff4e6','#eef6ff','#f1f8ee','#f6f0ff'];
+  const items=[['Martillo 16 oz','12,50'],['Llave ajustable 10"','9,80'],['Destornillador set x6','14,20'],['Pernos 3/8" x100','7,60'],['Taladro 650 W','58,00'],['Cinta métrica 5 m','4,90']];
+  document.getElementById('prods').innerHTML=items.map((p,i)=>`<div class="pr"><div class="th" style="background:${cols[i%4]}"><span style="font-size:26px">${ico[i%4]}</span></div><b>${p[0]}</b><em>$${p[1]} · Bs ref.</em></div>`).join('');
+
+  const g=document.getElementById('gal');
+  const step=d=>{const f=g.querySelector('figure');g.scrollBy({left:d*(f.offsetWidth+16),behavior:'smooth'})};
+  document.getElementById('gp').onclick=()=>step(-1);
+  document.getElementById('gn').onclick=()=>step(1);
+  g.tabIndex=0;g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+  const bars=document.getElementById('bars'),N=40;
+  bars.innerHTML='<span></span>'.repeat(N);
+  const bs=[...bars.children],a=document.getElementById('aud'),pb=document.getElementById('play'),pic=document.getElementById('pic'),pt=document.getElementById('pt');
+  let s=7,raf;
+  const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  bs.forEach(b=>b.style.height=(18+rnd()*30)+'%');
+  const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+  const tick=()=>{bs.forEach(b=>b.style.height=(15+rnd()*85)+'%');if(a.duration)pt.textContent=fmt(a.duration-a.currentTime);raf=setTimeout(tick,120)};
+  pb.addEventListener('click',()=>{if(a.paused){a.play().then(()=>{pic.innerHTML='<path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/>';tick()}).catch(()=>{})}else a.pause()});
+  a.addEventListener('pause',()=>{clearTimeout(raf);pic.innerHTML='<path d="M7 4.5v15l13-7.5z" fill="currentColor"/>'});
+  a.addEventListener('ended',()=>{pt.textContent='0:43'});
+}
+</script>
 </body>
 </html>
